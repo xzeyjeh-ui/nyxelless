@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nyxelle</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Cormorant+Garamond:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fbf7f2;--card:#fff;--pink:#f4dfe3;--rose:#a65f6d;--mauve:#6f5468;--ink:#3b2f36;--line:#ecdcdf}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.7 Poppins,system-ui,sans-serif;overflow-wrap:anywhere}
+header{background:linear-gradient(120deg,var(--pink),var(--bg));border-bottom:1px solid var(--line);padding:28px 16px 14px;text-align:center}
+h1{margin:0;font-weight:300;font-size:2.3rem;letter-spacing:.08em;color:var(--mauve)}header p{margin:4px 0 12px}
+h2{font-weight:500;color:var(--mauve);font-size:1.2rem;margin:28px 0 12px}
+nav{display:flex;flex-wrap:wrap;justify-content:center;gap:4px}nav a{color:var(--mauve);text-decoration:none;padding:5px 12px;border-radius:20px;transition:.2s}nav a:hover,nav a.on{background:#fff}
+main{max-width:720px;margin:auto;padding:8px 16px 40px;animation:in .4s}@keyframes in{from{opacity:0}}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:12px 0;box-shadow:0 6px 20px #6f546810}
+input,textarea,select{width:100%;font:inherit;color:inherit;background:#fff;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:4px 0 10px}
+input[type=checkbox]{width:auto;margin-right:8px}label{display:block}
+button{font:inherit;font-weight:500;background:var(--rose);color:#fff;border:1px solid var(--rose);border-radius:10px;padding:8px 18px;cursor:pointer;margin:4px 6px 0 0;transition:.2s}
+button:hover{filter:brightness(1.08)}button.alt{background:none;color:var(--mauve);border-color:var(--line)}button:disabled{opacity:.5}
+:focus-visible{outline:2px solid var(--mauve);outline-offset:2px}
+small{color:#85727b}.tag{float:right;font-size:12px;border-radius:20px;padding:2px 10px;background:var(--pink);color:var(--mauve)}.tag.ok{background:var(--mauve);color:#fff}
+.reply{border-left:3px solid var(--rose);background:var(--bg);padding:10px 14px;margin-top:12px;border-radius:0 10px 10px 0}
+p.text{white-space:pre-wrap;margin:8px 0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}.grid .card{margin:0}.grid b{display:block;font-size:2rem;font-weight:300;color:var(--rose)}
+dialog{border:1px solid var(--line);border-radius:18px;padding:20px;width:min(480px,92vw);color:var(--ink);opacity:0;transition:opacity .25s,display .25s allow-discrete,overlay .25s allow-discrete}
+dialog[open]{opacity:1}@starting-style{dialog[open]{opacity:0}}dialog::backdrop{background:#3b2f3666}
+#toast{position:fixed;bottom:20px;left:50%;translate:-50%;background:var(--ink);color:#fff;padding:10px 20px;border-radius:12px;width:max-content;max-width:90vw;z-index:9}#toast:empty{display:none}#toast.err{background:#93384a}
+footer{text-align:center;padding:24px;border-top:1px solid var(--line);color:var(--mauve)}
+@media(prefers-reduced-motion:reduce){#petals{display:none}*{animation:none!important;transition:none!important}}
+
+:root{--bg:#fdf6f4;--rose:#b05a70;--mauve:#5e3a56;--ink:#402e3a;--line:#f0d9de}
+body{background:radial-gradient(circle at 0 45%,#f8dfe4,transparent 40%),radial-gradient(circle at 100% 80%,#ece0f0,transparent 40%),var(--bg);background-attachment:fixed}
+header{position:relative;overflow:hidden;padding:52px 16px 70px;background:linear-gradient(135deg,#5e3a56,#a65870 55%,#e2a9b0);color:#fff;border:0;border-radius:0 0 50% 50%/0 0 42px 42px}
+h1,h2,#app .grid b{font-family:'Cormorant Garamond',Georgia,serif}
+h1{font:italic 600 clamp(3.2rem,14vw,5rem)/1.1 'Cormorant Garamond',serif;color:#fff;letter-spacing:.02em;text-shadow:0 4px 24px #3a1f3555}
+header p{font-size:16px;margin-bottom:24px}header nav{position:relative;z-index:2}
+nav a{color:#fff;border:1px solid #ffffff55;padding:7px 16px}nav a.on,nav a:hover{color:var(--mauve);background:#fff}
+h2{font-size:1.8rem;font-weight:600;margin:34px 0 10px}
+.card{border-radius:22px;box-shadow:0 12px 32px #8a4a6014;transition:transform .3s,box-shadow .3s}
+article.card:hover{transform:translateY(-3px);box-shadow:0 18px 40px #8a4a6026}
+#send{border-radius:110px 110px 22px 22px;padding:44px 24px 24px;border:6px double var(--line)}#send button{width:100%;margin:6px 0 0}
+input,textarea,select{border-radius:14px;background:#fffafa;transition:.25s}input:focus,textarea:focus{border-color:var(--rose);box-shadow:0 0 0 4px #f4dfe3;outline:0}
+button{border:0;border-radius:30px;padding:10px 22px;background:linear-gradient(120deg,#8f4a6b,#c46f7f);box-shadow:0 6px 16px #b05a7040}button:hover{transform:translateY(-2px)}
+button.alt{background:#fff;box-shadow:none;border:1px solid var(--line)}
+.av{float:left;width:44px;height:44px;margin-right:12px;border-radius:50% 50% 50% 8px;display:grid;place-items:center;background:linear-gradient(135deg,#f6d5da,#ddc8e0);color:var(--mauve);font:600 1.4rem 'Cormorant Garamond',serif}
+article p.text{clear:both;padding-top:6px}.reply{border:0;border-radius:6px 18px 18px 18px;background:#fbedf0}
+.tag.ok{background:var(--rose)}#app .grid b{font-size:2.6rem}dialog{border-radius:28px}footer{font:italic 1.2rem 'Cormorant Garamond',serif;border:0}
+.petal{position:absolute;top:-20px;width:14px;height:20px;border-radius:100% 0;background:#ffd9df99;animation:fall 9s linear infinite;pointer-events:none}
+@keyframes fall{to{translate:50px 340px;rotate:320deg}}
+@media(prefers-reduced-motion:reduce){.petal{display:none}}
+
+body{background:linear-gradient(135deg,#fbf7f2,#f8e6ea,#efe4ee,#fbf7f2) fixed;background-size:300% 300%;animation:flow 18s ease infinite}
+@keyframes flow{50%{background-position:100% 100%}}
+h1,h2,.card>b{font-family:'Cormorant Garamond',Georgia,serif}
+header{background:linear-gradient(120deg,#f4dfe3,#e6d3e2,#fdf1ee,#f1cfd6);background-size:300% 100%;animation:flow 10s ease infinite;padding:44px 16px 20px;border-radius:0 0 50% 50%/0 0 34px 34px;box-shadow:0 10px 30px #a65f6d26}
+h1{font-size:3.6rem;font-weight:600;line-height:1.1}h1::after,h2::after{content:'';display:block;height:2px;width:70px;background:linear-gradient(90deg,transparent,#c58b96,transparent)}h1::after{margin:6px auto;width:140px}
+h2{font-size:1.7rem;font-weight:600}
+nav a{background:#ffffff80}nav a:hover{transform:translateY(-2px)}nav a.on{background:var(--mauve);color:#fff}
+.card{background:#ffffffd9;border-radius:22px;border-color:#f1d9df;animation:rise .6s both;transition:transform .3s,box-shadow .3s}
+.card:hover{transform:translateY(-4px);box-shadow:0 16px 34px #a65f6d30}
+.card:nth-child(2){animation-delay:.08s}.card:nth-child(3){animation-delay:.16s}.card:nth-child(n+4){animation-delay:.24s}
+@keyframes rise{from{opacity:0;translate:0 18px}}
+.card>b{font-size:1.35rem}.card[data-i]>b::before{content:attr(data-a);display:inline-grid;place-items:center;width:38px;height:38px;margin-right:10px;border-radius:50%;background:linear-gradient(135deg,#d99aa8,#8b6685);color:#fff;font-size:1.1rem;vertical-align:middle}
+.grid .card>b{font-size:2.8rem}.reply{background:linear-gradient(90deg,#fbecef,#fdf9f6)}
+button{border-radius:30px;border:1px solid #b9788a;background:linear-gradient(120deg,#b56b7c,#8b6685,#b56b7c);background-size:200%;box-shadow:0 6px 16px #a65f6d40}
+button:hover{background-position:100%;transform:translateY(-2px)}button.alt{background:#fff;box-shadow:none}
+input,textarea,select{border-radius:14px;transition:.3s}input:focus,textarea:focus{border-color:#c58b96;box-shadow:0 0 0 4px #f4dfe3;outline:0}
+dialog{border-radius:26px;background:#fffaf9}dialog::backdrop{backdrop-filter:blur(4px)}
+header,main,footer,nav{position:relative;z-index:1}
+#petals i{position:fixed;top:-20px;width:12px;height:16px;border-radius:100% 0;background:#e3a9b6;opacity:.45;pointer-events:none;animation:fall linear infinite}
+@keyframes fall{to{translate:60px 110vh;rotate:540deg}}
+footer::before{content:'❀';display:block;font-size:1.6rem}
+@media(prefers-reduced-motion:reduce){*,body,header,.card{animation:none!important;transition:none!important}}
+/* kontras */
+:root{color-scheme:light}
+.tag{float:none;display:table;margin:0 0 10px;padding:4px 14px;font-weight:600;background:#fff3d6;color:#6b4200;border:1px solid #d9a640}
+.tag.ok{background:#e3f3e6;color:#1f5c31;border-color:#6fae80}
+nav a,button.alt{background:#fff;color:#4a2f43;border:1px solid #c9a7b4}
+nav a.on{background:#5b3b54;color:#fff;border-color:#5b3b54}
+button:not(.alt){background:#8a4356;border-color:#8a4356;color:#fff}
+input,textarea,select,option{background:#fff;color:#2f242b}
+small{color:#66525c}
+
+/* Menghilangkan highlight biru saat elemen disentuh di Android */
+html, body, * {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Jangan mengubah appearance input agar checkbox dan form tetap berfungsi */
+button:focus,
+a:focus,
+button:active,
+a:active,
+[role="button"]:focus,
+[role="button"]:active {
+    -webkit-tap-highlight-color: transparent;
+}
+
+/* Fokus keyboard menggunakan warna tema Nyxelle */
+:focus-visible {
+    outline: 2px solid #a65f6d;
+    outline-offset: 2px;
+}
+
+/* Animasi sentuhan tombol tetap halus */
+button {
+    transition: transform 0.2s ease, opacity 0.2s ease, background 0.25s ease;
+}
+
+button:active {
+    transform: scale(0.97);
+    opacity: 0.9;
+}
+</style></head><body>
+<header><i class="petal" style="left:6%;animation-delay:-1s"></i><i class="petal" style="left:19%;animation-delay:-6s"></i><i class="petal" style="left:33%;animation-delay:-3s"></i><i class="petal" style="left:62%;animation-delay:-8s"></i><i class="petal" style="left:77%;animation-delay:-2s"></i><i class="petal" style="left:91%;animation-delay:-5s"></i><h1 id="brand">Nyxelle</h1><p id="tag"></p><nav id="nav"></nav></header>
+<main id="app">Memuat… Jika tidak berubah, buka lewat alamat website di Chrome, bukan dari pratinjau file.</main><footer id="foot"></footer><dialog id="dlg"></dialog><div id="toast" role="status"></div>
+<script>
+const URL_SB='https://xyeeghmgqhudlxpwchyi.supabase.co', KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Inh5ZWVnaG1ncWh1ZGx4cHdjaHlpIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTc0NjU3OTAsImV4cCI6MjExMzA0MTc5MH0.mFYSa_240G0t_O9GDslhaooN1b1kV5cEucB6u0q9uwg';
+const $=s=>document.querySelector(s), esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const date=d=>new Date(d).toLocaleString('id-ID',{dateStyle:'medium',timeStyle:'short'});
+const role=r=>r==='main'?'Main Administrator':'Administrator';
+let site={admins:[]},me=null,T='',q='',st='all',old=false,pg=0,items=[],seq=0,timer;
+try{T=sessionStorage.getItem('nx')||''}catch(e){}
+function toast(m,err){const t=$('#toast'),d=$('#dlg');(d.open?d:document.body).append(t);d.onclose=()=>document.body.append(t);t.textContent=m;t.className=err?'err':'';clearTimeout(t.h);t.h=setTimeout(()=>t.textContent='',3500)}
+async function api(fn,body={}){
+ const r=await fetch(URL_SB+'/rest/v1/rpc/'+fn,{method:'POST',headers:{apikey:KEY,'Content-Type':'application/json'},body:JSON.stringify(body)});
+ const x=await r.text(),d=x?JSON.parse(x):null;if(!r.ok)throw Error(d?.message||'Permintaan gagal');return d}
+function setToken(t){T=t;me=null;try{t?sessionStorage.setItem('nx',t):sessionStorage.removeItem('nx')}catch(e){}}
+async function run(f){try{await f()}catch(e){toast(e.message,1);if($('#app').textContent.startsWith('Memuat')||!$('#app').textContent)$('#app').innerHTML='<div class="card"><h2>Gagal memuat</h2><p>'+esc(e.message)+'</p></div>';if(e.message.startsWith('Sesi')){setToken('');location.hash='#/login';route()}}}
+function onSubmit(form,f){form.onsubmit=e=>{e.preventDefault();const b=e.submitter;b.disabled=true;run(()=>f(Object.fromEntries(new FormData(form)))).finally(()=>b.disabled=false)}}
+function modal(html,f){const d=$('#dlg');d.innerHTML=`<form>${html}<button>${f.label}</button><button type="button" class="alt">Batal</button></form>`;
+ d.querySelector('.alt').onclick=()=>d.close();onSubmit(d.querySelector('form'),async v=>{await f(v);d.close();toast('Berhasil disimpan');route()});d.showModal()}
+function ask(text,f){f.label='Ya, hapus';modal(`<h2>Konfirmasi</h2><p>${esc(text)}</p>`,f)}
+
+const listBox=()=>`<h2>Daftar saran</h2><input id="q" placeholder="Cari nama atau isi saran" value="${esc(q)}">
+<div class="grid"><select id="st"><option value="all">Semua status</option><option value="open">Belum Ditanggapi</option><option value="done">Sudah Ditanggapi</option></select>
+<select id="old"><option value="">Terbaru</option><option value="1">Terlama</option></select></div><div id="list">Memuat…</div>`;
+function bindList(){$('#st').value=st;$('#old').value=old?'1':'';
+ $('#q').oninput=e=>{q=e.target.value;pg=0;clearTimeout(timer);timer=setTimeout(()=>run(load),300)};
+ $('#st').onchange=e=>{st=e.target.value;pg=0;run(load)};$('#old').onchange=e=>{old=!!e.target.value;pg=0;run(load)};return load()}
+async function load(){const n=++seq,d=await api('nx_list',{q,st,oldest:old,pg});if(n!==seq||!$('#list'))return;items=d.items;
+ const adm=me&&location.hash==='#/saran', main=me?.role==='main';
+ $('#list').innerHTML=(items.map(s=>`<article class="card"><span class="tag ${s.reply?'ok':''}">${s.reply?'Sudah':'Belum'} Ditanggapi</span>
+ <span class="av">${esc(s.name.trim().charAt(0).toUpperCase())}</span><b>${esc(s.name)}</b><br><small>${date(s.created_at)}</small><p class="text">${esc(s.body)}</p>
+ ${s.reply?`<div class="reply"><b>${esc(s.reply_name)}</b><br><small>${role(s.reply_role)}, ${date(s.replied_at)}</small><p class="text">${esc(s.reply)}</p></div>`:''}
+ ${adm&&(main||me.can_reply&&(!s.reply||s.reply_by===me.id))?`<button data-r="${s.id}">${s.reply?'Edit Tanggapan':'Tanggapi Saran'}</button>`:''}
+ ${adm&&(main||me.can_delete)?`<button class="alt" data-d="${s.id}">Hapus Saran</button>`:''}</article>`).join('')||'<div class="card">Belum ada saran untuk ditampilkan.</div>')
+ +`<button class="alt" data-p="-1" ${pg?'':'disabled'}>Sebelumnya</button><button class="alt" data-p="1" ${(pg+1)*8<d.total?'':'disabled'}>Berikutnya</button> <small>Halaman ${pg+1}, ${d.total} saran</small>`;
+ $('#list').onclick=e=>{const{r,d:del,p}=e.target.dataset;
+  if(p){pg+=+p;run(load)}
+  if(r){const s=items.find(x=>x.id===r),f=v=>api('nx_reply',{t:T,sid:r,txt:v.txt});f.label='Kirim Tanggapan';
+   modal(`<p><b>Saran dari:</b> ${esc(s.name)}</p><p class="text">${esc(s.body)}</p><label>Tanggapan administrator${s.reply?' (kosongkan untuk menghapus)':''}<textarea name="txt" rows="4" maxlength="2000" ${s.reply?'':'required'}>${esc(s.reply)}</textarea></label>`,f)}
+  if(del)ask('Saran ini akan dihapus permanen. Lanjutkan?',()=>api('nx_del',{t:T,sid:del}))}}
+
+const adminCard=a=>`<div class="card"><span class="tag ${a.active?'ok':''}">${a.active?'Active':'Inactive'}</span><b>${esc(a.name)}</b><br>Username: ${esc(a.username)}<br><small>${role(a.role)}</small>`;
+const field=(n,l,v='',extra='required')=>`<label>${l}<input name="${n}" value="${esc(v)}" ${extra}></label>`;
+function editAdmin(a={active:true,can_reply:true,can_delete:true}){
+ const box=(n,l,v)=>a.role==='main'?`<input type="hidden" name="${n}" value="on">`:`<label><input type="checkbox" name="${n}" ${v?'checked':''}>${l}</label>`;
+ const f=v=>api('nx_admin_save',{t:T,aid:a.id||null,nama:v.nama,uname:v.uname,mail:v.mail,pw:v.pw,aktif:!!v.aktif,balas:!!v.balas,hapus:!!v.hapus});f.label='Simpan';
+ modal(`<h2>${a.id?'Ubah':'Tambah'} administrator</h2>${field('nama','Nama',a.name)}${field('uname','Username',a.username)}${field('mail','Email',a.email,'type="email" required')}
+ ${field('pw',a.id?'Password baru (opsional)':'Password (min. 10)','',`type="password" minlength="10" autocomplete="new-password" ${a.id?'':'required'}`)}
+ ${box('aktif','Akun aktif',a.active)}${box('balas','Boleh membalas',a.can_reply)}${box('hapus','Boleh menghapus',a.can_delete)}`,f)}
+
+const pages={
+ async ''(el){el.innerHTML=`<h2>Kirim saran</h2><form class="card" id="send">${field('nama','Nama','','required maxlength="60"')}<label>Saran<textarea name="isi" rows="4" maxlength="1000" required></textarea></label><input name="web" tabindex="-1" autocomplete="off" hidden><button>Kirim Saran</button></form>${listBox()}`;
+  const f=$('#send');onSubmit(f,async v=>{if(v.web)return;if(!v.nama.trim()||!v.isi.trim())throw Error('Nama dan saran wajib diisi');await api('nx_send',{nama:v.nama,isi:v.isi});f.reset();toast('Saran berhasil terkirim');pg=0;await load()});await bindList()},
+ async admins(el){el.innerHTML='<h2>All Administrators</h2>'+site.admins.map(a=>adminCard(a)+'</div>').join('')},
+ async login(el){el.innerHTML=`<h2>Login administrator</h2><form class="card" id="in">${field('u','Username atau email')}${field('p','Password','','type="password" required')}<button>Masuk</button></form>`;
+  onSubmit($('#in'),async v=>{const t=await api('nx_login',v);if(!t)throw Error('Login gagal. Periksa data, atau tunggu 5 menit setelah 5 kali salah.');setToken(t);location.hash='#/dash'})},
+ async dash(el){const s=await api('nx_stats',{t:T}),rows=a=>a.map(x=>`<p><b>${esc(x.name)}</b> <small>${date(x.at)}</small><br>${esc(x.body)}</p>`).join('')||'<p>Belum ada.</p>';
+  el.innerHTML=`<h2>Halo, ${esc(me.name)}</h2><div class="grid">${[['Total saran',s.total],['Belum ditanggapi',s.open],['Sudah ditanggapi',s.done],['Total administrator',s.admins]].map(([l,n])=>`<div class="card"><b>${n}</b>${l}</div>`).join('')}</div>
+  <h2>Saran terbaru</h2><div class="card">${rows(s.latest)}</div><h2>Aktivitas tanggapan</h2><div class="card">${rows(s.activity)}</div>`},
+ async saran(el){el.innerHTML=listBox();await bindList()},
+ async admin(el){if(me.role!=='main')return pages.admins(el);const list=await api('nx_admin_list',{t:T});
+  el.innerHTML='<h2>Kelola administrator</h2><button id="add">Tambah Administrator</button>'+list.map(a=>adminCard(a)+`<br><small>${esc(a.email)}</small><br><button data-e="${a.id}">Ubah</button>${a.role==='main'?'':`<button class="alt" data-x="${a.id}">Hapus</button>`}</div>`).join('');
+  $('#add').onclick=()=>editAdmin();el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editAdmin(list.find(a=>a.id===b.dataset.e)));
+  el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>ask('Hapus administrator ini?',()=>api('nx_admin_del',{t:T,aid:b.dataset.x})))},
+ async setting(el){if(me.role!=='main'){location.hash='#/dash';return}
+  el.innerHTML=`<h2>Pengaturan website</h2><form class="card" id="set">${field('n','Nama website',site.name,'required maxlength="40"')}${field('tg','Slogan',site.tagline,'')}${field('ft','Teks footer',site.footer,'')}<button>Simpan</button></form>`;
+  onSubmit($('#set'),async v=>{await api('nx_set',{t:T,...v});toast('Pengaturan disimpan');await route()})}
+};
+async function route(){if(URL_SB.includes('ISI-PROYEK')||KEY.startsWith('ISI_')){$('#app').innerHTML='<div class="card"><h2>Website belum terhubung ke database</h2><p>Buka index.html, lalu isi URL_SB dan KEY dengan Project URL dan publishable key dari Supabase.</p></div>';return}await run(async()=>{
+ let p=location.hash.slice(2);if(!pages[p])p='';
+ site=await api('nx_site');me=T?await api('nx_me',{t:T}):null;
+ if(['dash','saran','admin','setting'].includes(p)&&!me){location.hash='#/login';return}
+ document.title=$('#brand').textContent=site.name;$('#tag').textContent=site.tagline;$('#foot').textContent=site.footer;
+ const links=me?[['dash','Dashboard'],['saran','Daftar Saran'],['admin','Administrator'],...(me.role==='main'?[['setting','Pengaturan Website']]:[]),['out','Logout']]:[['','Beranda'],['admins','All Administrators'],['login','Login Admin']];
+ $('#nav').innerHTML=links.map(([h,l])=>`<a href="#/${h}" class="${h===p?'on':''}">${l}</a>`).join('');
+ const out=$('a[href="#/out"]');if(out)out.onclick=e=>{e.preventDefault();run(async()=>{await api('nx_logout',{t:T});setToken('');location.hash='#/';toast('Anda telah logout')})};
+ const el=document.createElement('div');$('#app').replaceChildren(el);await pages[p](el)})}
+onhashchange=()=>{pg=0;$('#dlg').close();route()};route();
+</script><div id="petals" aria-hidden="true"></div><script>
+for(let i=0;i<14;i++){const p=document.createElement('i');p.style.cssText=`left:${i*7+2}%;animation-duration:${9+i%5*2}s;animation-delay:-${i*1.7}s`;document.querySelector('#petals').append(p)}
+new MutationObserver(()=>document.querySelectorAll('#app .card:not(.grid .card)>b,#app .card>.tag+b').forEach(b=>{b.dataset.a=b.textContent.trim()[0]?.toUpperCase()||'';b.parentElement.dataset.i=1})).observe(document.querySelector('#app'),{childList:true,subtree:true});
+</script></body></html>
