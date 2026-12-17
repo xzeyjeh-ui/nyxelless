@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nyxelle</title>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Nyxelle</title><link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png"><link rel="icon" sizes="192x192" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#f4dfe3">
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600&family=Cormorant+Garamond:wght@600&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
 <style>
 :root{--bg:#fbf7f2;--card:#fff;--pink:#f4dfe3;--rose:#a65f6d;--mauve:#6f5468;--ink:#3b2f36;--line:#ecdcdf}
@@ -77,37 +77,20 @@ nav a.on{background:#5b3b54;color:#fff;border-color:#5b3b54}
 button:not(.alt){background:#8a4356;border-color:#8a4356;color:#fff}
 input,textarea,select,option{background:#fff;color:#2f242b}
 small{color:#66525c}
-
-/* Menghilangkan highlight biru saat elemen disentuh di Android */
-html, body, * {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Jangan mengubah appearance input agar checkbox dan form tetap berfungsi */
-button:focus,
-a:focus,
-button:active,
-a:active,
-[role="button"]:focus,
-[role="button"]:active {
-    -webkit-tap-highlight-color: transparent;
-}
-
-/* Fokus keyboard menggunakan warna tema Nyxelle */
-:focus-visible {
-    outline: 2px solid #a65f6d;
-    outline-offset: 2px;
-}
-
-/* Animasi sentuhan tombol tetap halus */
-button {
-    transition: transform 0.2s ease, opacity 0.2s ease, background 0.25s ease;
-}
-
-button:active {
-    transform: scale(0.97);
-    opacity: 0.9;
-}
+/* cepat dan tanpa highlight */
+html{-webkit-tap-highlight-color:transparent}
+a,button,input,select,textarea,label{touch-action:manipulation}
+body,header{animation:none}
+.card{animation:rise .25s both;animation-delay:0s!important;transition:none}.card:hover{transform:none;box-shadow:0 6px 20px #6f546810}
+@media(hover:hover){.card:hover{transform:translateY(-3px);box-shadow:0 14px 30px #a65f6d30}}
+nav a,button{transition:transform .08s}button:active,nav a:active{transform:scale(.97)}
+dialog{transition-duration:.15s}dialog::backdrop{backdrop-filter:none}
+:focus-visible{outline:2px solid #8b6685;outline-offset:3px}
+a.btn{display:inline-block;text-decoration:none;background:#8a4356;color:#fff;border-radius:30px;padding:8px 22px;margin:4px 6px 0 0}
+.mhead{text-align:center;margin:20px 0}.mhead h2{margin:0;font-style:italic;font-size:2.2rem}.mhead h2::after{margin:8px auto}.mhead span{font-size:12px;letter-spacing:.2em;color:var(--rose)}
+#addl{display:block;margin:0 auto 8px}
+.lk{position:relative;overflow:hidden;padding:20px 20px 20px 76px}.lk::before{content:'❀';position:absolute;left:18px;top:22px;width:42px;height:42px;display:grid;place-items:center;border-radius:14px;background:linear-gradient(135deg,#d99aa8,#8b6685);color:#fff;font-size:1.3rem}
+.lk::after{content:'❀';position:absolute;right:-8px;top:-20px;font-size:5rem;color:#b56b7c14;pointer-events:none}
 </style></head><body>
 <header><i class="petal" style="left:6%;animation-delay:-1s"></i><i class="petal" style="left:19%;animation-delay:-6s"></i><i class="petal" style="left:33%;animation-delay:-3s"></i><i class="petal" style="left:62%;animation-delay:-8s"></i><i class="petal" style="left:77%;animation-delay:-2s"></i><i class="petal" style="left:91%;animation-delay:-5s"></i><h1 id="brand">Nyxelle</h1><p id="tag"></p><nav id="nav"></nav></header>
 <main id="app">Memuat… Jika tidak berubah, buka lewat alamat website di Chrome, bukan dari pratinjau file.</main><footer id="foot"></footer><dialog id="dlg"></dialog><div id="toast" role="status"></div>
@@ -159,6 +142,12 @@ function editAdmin(a={active:true,can_reply:true,can_delete:true}){
  ${box('aktif','Akun aktif',a.active)}${box('balas','Boleh membalas',a.can_reply)}${box('hapus','Boleh menghapus',a.can_delete)}`,f)}
 
 const pages={
+ async monet(el){const list=await api('nx_links_list'),main=me?.role==='main';
+  el.innerHTML='<div class="mhead"><h2>Semua Link Monetloader</h2><span>BY : LusyOktaViana</span></div>'+(main?'<button id="addl">Tambah Link</button>':'')+(list.map(l=>{let host='';try{host=new URL(l.url).hostname}catch(e){}return `<div class="card lk"><b>${esc(l.title)}</b><br><small>${esc(host)}</small><br><a class="btn" href="${/^https?:\/\//i.test(l.url)?esc(l.url):'#'}" target="_blank" rel="noopener noreferrer">Buka Link</a>${main?`<button class="alt" data-e="${l.id}">Ubah</button><button class="alt" data-x="${l.id}">Hapus</button>`:''}</div>`}).join('')||'<div class="card">Belum ada link.</div>');
+  const form=(l={})=>{const f=v=>api('nx_link_save',{t:T,lid:l.id||null,judul:v.judul,tautan:v.tautan});f.label='Simpan';modal(`<h2>${l.id?'Ubah':'Tambah'} link</h2>${field('judul','Judul',l.title,'required maxlength="120"')}${field('tautan','Link',l.url,'type="url" required placeholder="https://"')}`,f)};
+  const add=el.querySelector('#addl');if(add)add.onclick=()=>form();
+  el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>form(list.find(l=>l.id===b.dataset.e)));
+  el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>ask('Hapus link ini?',()=>api('nx_link_del',{t:T,lid:b.dataset.x})))},
  async ''(el){el.innerHTML=`<h2>Kirim saran</h2><form class="card" id="send">${field('nama','Nama','','required maxlength="60"')}<label>Saran<textarea name="isi" rows="4" maxlength="1000" required></textarea></label><input name="web" tabindex="-1" autocomplete="off" hidden><button>Kirim Saran</button></form>${listBox()}`;
   const f=$('#send');onSubmit(f,async v=>{if(v.web)return;if(!v.nama.trim()||!v.isi.trim())throw Error('Nama dan saran wajib diisi');await api('nx_send',{nama:v.nama,isi:v.isi});f.reset();toast('Saran berhasil terkirim');pg=0;await load()});await bindList()},
  async admins(el){el.innerHTML='<h2>All Administrators</h2>'+site.admins.map(a=>adminCard(a)+'</div>').join('')},
@@ -170,18 +159,20 @@ const pages={
  async saran(el){el.innerHTML=listBox();await bindList()},
  async admin(el){if(me.role!=='main')return pages.admins(el);const list=await api('nx_admin_list',{t:T});
   el.innerHTML='<h2>Kelola administrator</h2><button id="add">Tambah Administrator</button>'+list.map(a=>adminCard(a)+`<br><small>${esc(a.email)}</small><br><button data-e="${a.id}">Ubah</button>${a.role==='main'?'':`<button class="alt" data-x="${a.id}">Hapus</button>`}</div>`).join('');
-  $('#add').onclick=()=>editAdmin();el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editAdmin(list.find(a=>a.id===b.dataset.e)));
+  el.querySelector('#add').onclick=()=>editAdmin();el.querySelectorAll('[data-e]').forEach(b=>b.onclick=()=>editAdmin(list.find(a=>a.id===b.dataset.e)));
   el.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>ask('Hapus administrator ini?',()=>api('nx_admin_del',{t:T,aid:b.dataset.x})))},
  async setting(el){if(me.role!=='main'){location.hash='#/dash';return}
   el.innerHTML=`<h2>Pengaturan website</h2><form class="card" id="set">${field('n','Nama website',site.name,'required maxlength="40"')}${field('tg','Slogan',site.tagline,'')}${field('ft','Teks footer',site.footer,'')}<button>Simpan</button></form>`;
   onSubmit($('#set'),async v=>{await api('nx_set',{t:T,...v});toast('Pengaturan disimpan');await route()})}
 };
+let nav=0;
 async function route(){if(URL_SB.includes('ISI-PROYEK')||KEY.startsWith('ISI_')){$('#app').innerHTML='<div class="card"><h2>Website belum terhubung ke database</h2><p>Buka index.html, lalu isi URL_SB dan KEY dengan Project URL dan publishable key dari Supabase.</p></div>';return}await run(async()=>{
  let p=location.hash.slice(2);if(!pages[p])p='';
- site=await api('nx_site');me=T?await api('nx_me',{t:T}):null;
+ const n=++nav;document.querySelectorAll('#nav a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#/'+p));$('#app').innerHTML='<div class="card">Memuat…</div>';
+ const[s,m]=await Promise.all([api('nx_site'),T?api('nx_me',{t:T}):null]);if(n!==nav)return;site=s;me=m;
  if(['dash','saran','admin','setting'].includes(p)&&!me){location.hash='#/login';return}
  document.title=$('#brand').textContent=site.name;$('#tag').textContent=site.tagline;$('#foot').textContent=site.footer;
- const links=me?[['dash','Dashboard'],['saran','Daftar Saran'],['admin','Administrator'],...(me.role==='main'?[['setting','Pengaturan Website']]:[]),['out','Logout']]:[['','Beranda'],['admins','All Administrators'],['login','Login Admin']];
+ const links=me?[['dash','Dashboard'],['saran','Daftar Saran'],['admin','Administrator'],['monet','Semua Link Monetloader'],...(me.role==='main'?[['setting','Pengaturan Website']]:[]),['out','Logout']]:[['','Beranda'],['admins','All Administrators'],['monet','Semua Link Monetloader'],['login','Login Admin']];
  $('#nav').innerHTML=links.map(([h,l])=>`<a href="#/${h}" class="${h===p?'on':''}">${l}</a>`).join('');
  const out=$('a[href="#/out"]');if(out)out.onclick=e=>{e.preventDefault();run(async()=>{await api('nx_logout',{t:T});setToken('');location.hash='#/';toast('Anda telah logout')})};
  const el=document.createElement('div');$('#app').replaceChildren(el);await pages[p](el)})}
